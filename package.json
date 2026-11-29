@@ -1,6 +1,6 @@
 {
-  "name": "generator-jhipster-nodejs",
-  "version": "4.2.0",
+  "name": "@mshima/generator-jhipster-nodejs",
+  "version": "0.0.10",
   "description": "A NodeJS blueprint that creates the backend using NodeJS with NestJS framework",
   "keywords": [
     "yeoman-generator",
@@ -54,7 +54,7 @@
   },
   "dependencies": {
     "chalk": "^5.3.0",
-    "generator-jhipster": "github:jhipster/generator-jhipster#3cbf7766b8bf637d6d1d3c558894d1e2f128d41e"
+    "generator-jhipster": "npm:@mshima/generator-jhipster@0.0.17"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "5.10.0",
@@ -72,10 +72,12 @@
     "yeoman-test": ">=10"
   },
   "engines": {
-    "generator-jhipster": "9.4.1-snapshot",
+    "generator-jhipster": "9.5.0-next.1",
     "node": "^22.18.0 || >=24.11.0"
   },
-  "allowScripts": {
-    "github:jhipster/generator-jhipster#3cbf7766b8bf637d6d1d3c558894d1e2f128d41e": true
+  "yeoman": {
+    "meta": {
+      "packageVersion": "4.3.0-next.5"
+    }
   }
 }
