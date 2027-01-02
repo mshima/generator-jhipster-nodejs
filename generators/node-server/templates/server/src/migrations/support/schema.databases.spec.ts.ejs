@@ -103,6 +103,17 @@ describe('the tables of the migrations on MySQL and SQL Server', () => {
     expect(createUniqueConstraints).toHaveBeenCalledExactlyOnceWith('book', [expect.objectContaining({ columnNames: ['code'] })]);
   });
 
+  it('have an index that is not unique created again as it was on SQL Server, named like the one of an optional unique column', async () => {
+    const { queryRunner, getTable, createIndices, createUniqueConstraints } = queryRunnerOf('mssql');
+    const name = queryRunner.connection.namingStrategy.indexName('book', ['code'], '"code" IS NOT NULL');
+    const index = new TableIndex({ name, columnNames: ['code'], isUnique: false, where: '([code] IS NOT NULL)' });
+    getTable.mockResolvedValue(new Table({ name: 'book', columns: [{ name: 'code', type: 'int', isNullable: true }], indices: [index] }));
+    await addNotNullConstraints(queryRunner, 'book', ['code']);
+
+    expect(createIndices).toHaveBeenCalledExactlyOnceWith('book', [index]);
+    expect(createUniqueConstraints).not.toHaveBeenCalled();
+  });
+
   it('keep an index including other columns on SQL Server, which TypeORM would create again with them as its keys', async () => {
     const indices = [new TableIndex({ name: 'UX_code', columnNames: ['code', 'title'], isUnique: true })];
     const table = new Table({ name: 'book', columns: ['code', 'title'].map(name => ({ name, type: 'int', isNullable: true })), indices });

@@ -288,9 +288,10 @@ export const addNotNullConstraints = async (queryRunner: QueryRunner, tableName:
       : [];
   const { namingStrategy } = queryRunner.connection;
   const [optionalUniques, kept] = [true, false].map(optional =>
-    indices.filter(({ name, columnNames }) => {
+    indices.filter(({ name, columnNames, isUnique }) => {
       const where = withValue(queryRunner, columnNames[0]);
-      return (columnNames.length === 1 && name === namingStrategy.indexName(table, columnNames, where)) === optional;
+      // The name TypeORM gives an index does not tell whether it is unique.
+      return (isUnique && columnNames.length === 1 && name === namingStrategy.indexName(table, columnNames, where)) === optional;
     }),
   );
   if (indices.length > 0) {
